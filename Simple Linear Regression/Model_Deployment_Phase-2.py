@@ -3,5 +3,6 @@ import pickle
 
 loaded_model = pickle.load(open("finalized_model_linear.sav", 'rb'))
 
-result = loaded_model.predict([[500000]])
-print(result)
+price = float(input("Enter the price: "))
+result = int(loaded_model.predict([[price]])[0][0])
+print(f"Predicted size for price {price}:", result)
